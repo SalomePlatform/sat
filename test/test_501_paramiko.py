@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-#-*- coding:utf-8 -*-
+# -*- coding:utf-8 -*-
 
 #  Copyright (C) 2010-2018  CEA/DEN
 #
@@ -22,16 +22,16 @@
 to set id_rsa from/to reflexive on local machine:
 
     @is231761/home/wambeke/.ssh>ssh wambeke@is231761
-    Password: 
+    Password:
     Last login: Thu Jun  7 13:34:07 2018 from is231761.intra.cea.fr
     @is231761/home/wambeke>exit
     déconnexion
 
     @is231761/home/wambeke/.ssh> ssh-keygen
     Generating public/private rsa key pair.
-    Enter file in which to save the key (/home/wambeke/.ssh/id_rsa): 
-    Enter passphrase (empty for no passphrase): 
-    Enter same passphrase again: 
+    Enter file in which to save the key (/home/wambeke/.ssh/id_rsa):
+    Enter passphrase (empty for no passphrase):
+    Enter same passphrase again:
     Your identification has been saved in /home/wambeke/.ssh/id_rsa.
     Your public key has been saved in /home/wambeke/.ssh/id_rsa.pub.
     The key fingerprint is:
@@ -55,7 +55,7 @@ to set id_rsa from/to reflexive on local machine:
     ECDSA key fingerprint is MD5:6c:95:b7:c7:cd:de:c5:07:8b:3a:9b:14:d1:69:6b:c6.
     Are you sure you want to continue connecting (yes/no)? yes
     Warning: Permanently added 'is231761' (ECDSA) to the list of known hosts.
-    Password: 
+    Password:
     Last login: Thu Jun  7 13:35:07 2018 from is231761.intra.cea.fr
     @is231761/home/wambeke>exit
     déconnexion
@@ -76,7 +76,7 @@ to set id_rsa from/to reflexive on local machine:
     /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/wambeke/.ssh/id_rsa.pub"
     /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
     /usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
-    Password: 
+    Password:
 
     Number of key(s) added: 1
 
@@ -92,49 +92,49 @@ to set id_rsa from/to reflexive on local machine:
 """
 
 import os
-import sys
 import unittest
 import getpass
 
 verbose = False
 
+
 class TestCase(unittest.TestCase):
-  "Test a paramiko connection"""
+    "Test a paramiko connection"
 
-  def setLoggerParamiko(self):
-    """to get logs of paramiko, useful if problems"""
-    import logging as LOGI
-    loggerPrmk = LOGI.getLogger("paramiko")
-    if len(loggerPrmk.handlers) != 0:
-       print("logging.__file__ %s" % LOGI.__file__)
-       print("logger paramiko have handler set yet, is a surprise")
-       return
-    if not verbose:
-       # stay as it, null
-       return
+    def setLoggerParamiko(self):
+        """to get logs of paramiko, useful if problems"""
+        import logging as LOGI
 
-    #set a paramiko logger verbose
-    handler = LOGI.StreamHandler()
-    msg = "create paramiko logger, with handler on stdout"
-    
-    # handler = LOGI.MemoryHandler()
-    # etc... https://docs.python.org/2/library/logging.handlers.html
-    # msg = "create paramiko logger, with handler in memory"
+        loggerPrmk = LOGI.getLogger("paramiko")
+        if len(loggerPrmk.handlers) != 0:
+            print("logging.__file__ %s" % LOGI.__file__)
+            print("logger paramiko have handler set yet, is a surprise")
+            return
+        if not verbose:
+            # stay as it, null
+            return
 
-    # original frm from paramiko
-    # frm = '%(levelname)-.3s [%(asctime)s.%(msecs)03d] thr=%(thread)-3d %(name)s: %(message)s' # noqa
-    frm = '%(levelname)-5s :: %(asctime)s :: %(name)s :: %(message)s'
-    handler.setFormatter(LOGI.Formatter(frm, '%y%m%d_%H%M%S'))
-    loggerPrmk.addHandler(handler)
-      
-    # logger is not notset but low, handlers needs setlevel greater
-    loggerPrmk.setLevel(LOGI.DEBUG)
-    handler.setLevel(LOGI.INFO) # LOGI.DEBUG) # may be other one
+        # set a paramiko logger verbose
+        handler = LOGI.StreamHandler()
+        msg = "create paramiko logger, with handler on stdout"
 
-    loggerPrmk.info(msg)
+        # handler = LOGI.MemoryHandler()
+        # etc... https://docs.python.org/2/library/logging.handlers.html
+        # msg = "create paramiko logger, with handler in memory"
 
+        # original frm from paramiko
+        # frm = '%(levelname)-.3s [%(asctime)s.%(msecs)03d] thr=%(thread)-3d %(name)s: %(message)s' # noqa
+        frm = "%(levelname)-5s :: %(asctime)s :: %(name)s :: %(message)s"
+        handler.setFormatter(LOGI.Formatter(frm, "%y%m%d_%H%M%S"))
+        loggerPrmk.addHandler(handler)
 
-  '''example from internet
+        # logger is not notset but low, handlers needs setlevel greater
+        loggerPrmk.setLevel(LOGI.DEBUG)
+        handler.setLevel(LOGI.INFO)  # LOGI.DEBUG) # may be other one
+
+        loggerPrmk.info(msg)
+
+    """example from internet
   def fetch_netmask(self, hostname, port=22):
     private_key = os.path.expanduser('~/.ssh/id_rsa')
     connection = open_ssh_connection('wambeke', hostname, port=port, key=private_key)
@@ -150,56 +150,56 @@ class TestCase(unittest.TestCase):
     client.set_missing_host_key_policy(PK.AutoAddPolicy())
     client.connect(hostname, port=port, timeout=5, username=username, key_filename=key)
     return client
-  '''
+  """
 
-  def test_000(self):
-    self.setLoggerParamiko()
-    
+    def test_000(self):
+        self.setLoggerParamiko()
 
-  def test_010(self):
-    # http://docs.paramiko.org/en/2.4/api/agent.html
+    def test_010(self):
+        # http://docs.paramiko.org/en/2.4/api/agent.html
 
-    try:
-      import paramiko as PK
-    except Exception:
-      print("\nproblem 'import paramiko', no tests")
-      return
+        try:
+            import paramiko as PK
+        except Exception:
+            print("\nproblem 'import paramiko', no tests")
+            return
 
-    # port=22 # useless
-    username = getpass.getuser()
-    hostname = os.uname()[1]
-    aFile = "/tmp/%s_test_paramiko.tmp" % username
-    cmd = ("pwd; ls -alt {0}; cat {0}").format(aFile)
-    
-    # connect
-    client = PK.SSHClient()
-    client.set_missing_host_key_policy(PK.AutoAddPolicy())  
-    # client.connect(hostname, username=username, password="xxxxx")
-    # client.connect(hostname, username=username, passphrase="yyyy", key_filename="/home/wambeke/.ssh/id_rsa_satjobs_passphrase")
-    # client.connect(hostname, username=username)
+        # port=22 # useless
+        username = getpass.getuser()
+        hostname = os.uname()[1]
+        aFile = "/tmp/%s_test_paramiko.tmp" % username
+        cmd = ("pwd; ls -alt {0}; cat {0}").format(aFile)
 
-    # timeout in seconds
-    client.connect(hostname, username=username, timeout=1.)
-    
-    # obtain session
-    session = client.get_transport().open_session()
-    # Forward local agent
-    PK.agent.AgentRequestHandler(session)
-    # commands executed after this point will see the forwarded agent on the remote end.
-    
-    # one api
-    session.exec_command("date > %s" % aFile)
-    cmd = ("pwd; ls -alt {0}; cat {0} && echo OK").format(aFile)
-    # another api
-    stdin, stdout, stderr = client.exec_command(cmd)
-    output = stdout.read()
-    if verbose:
-      print('stdout:\n%s' % output)
-    self.assertTrue(aFile in output)
-    self.assertTrue("OK" in output)
-    client.close()
-                
-if __name__ == '__main__':
+        # connect
+        client = PK.SSHClient()
+        client.set_missing_host_key_policy(PK.AutoAddPolicy())
+        # client.connect(hostname, username=username, password="xxxxx")
+        # client.connect(hostname, username=username, passphrase="yyyy", key_filename="/home/wambeke/.ssh/id_rsa_satjobs_passphrase")
+        # client.connect(hostname, username=username)
+
+        # timeout in seconds
+        client.connect(hostname, username=username, timeout=1.0)
+
+        # obtain session
+        session = client.get_transport().open_session()
+        # Forward local agent
+        PK.agent.AgentRequestHandler(session)
+        # commands executed after this point will see the forwarded agent on the remote end.
+
+        # one api
+        session.exec_command("date > %s" % aFile)
+        cmd = ("pwd; ls -alt {0}; cat {0} && echo OK").format(aFile)
+        # another api
+        stdin, stdout, stderr = client.exec_command(cmd)
+        output = stdout.read()
+        if verbose:
+            print("stdout:\n%s" % output)
+        self.assertTrue(aFile in output)
+        self.assertTrue("OK" in output)
+        client.close()
+
+
+if __name__ == "__main__":
     # verbose = True # human eyes
     unittest.main(exit=False)
     pass
