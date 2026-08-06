@@ -53,22 +53,22 @@ class TestCase(unittest.TestCase):
         # Test compute_dependency help
         cmd = "sat compute_dependencies --help"
         res = SAT.launchSat(cmd)
-        self.assertTrue(res.isOk())
+        assert res.isOk()
         out = res.getValue().decode("utf-8")
-        self.assertTrue("compute_dependencies" in out)
-        self.assertTrue("--products" in out)
+        assert "compute_dependencies" in out
+        assert "--products" in out
 
     def test_020(self):
         # Test compute_dependency on APPLI_TEST
         cmd = "sat compute_dependencies APPLI_TEST --products KERNEL"
         res = SAT.launchSat(cmd)
-        self.assertTrue(res.isOk())
+        assert res.isOk()
         logs = res.getValue().decode("utf-8")
         DBG.write("test_020 logger", logs)
         # Check that dependencies are listed
-        self.assertTrue("Required products and dependencies:" in logs)
-        self.assertTrue("Mandatory:" in logs)
-        self.assertTrue("Optional:" in logs)
+        assert "Required products and dependencies:" in logs
+        assert "Mandatory:" in logs
+        assert "Optional:" in logs
 
     def test_030(self):
         # Test compute_dependency with invalid application
@@ -76,19 +76,19 @@ class TestCase(unittest.TestCase):
         res = SAT.launchSat(cmd)
         self.assertFalse(res.isOk())
         logs = res.getValue().decode("utf-8")
-        self.assertTrue("CRITICAL" in logs)
+        assert "CRITICAL" in logs
 
     def test_040(self):
         # Test compute_dependency with multiple products
         cmd = "sat compute_dependencies APPLI_TEST --products KERNEL,GUI"
         res = SAT.launchSat(cmd)
-        self.assertTrue(res.isOk())
+        assert res.isOk()
         logs = res.getValue().decode("utf-8")
         DBG.write("test_040 logger", logs)
         # Check that dependencies are listed
-        self.assertTrue("Required products and dependencies:" in logs)
-        self.assertTrue("Mandatory:" in logs)
-        self.assertTrue("Optional:" in logs)
+        assert "Required products and dependencies:" in logs
+        assert "Mandatory:" in logs
+        assert "Optional:" in logs
 
     def test_050(self):
         # Test compute_dependency without products option
@@ -96,16 +96,16 @@ class TestCase(unittest.TestCase):
         res = SAT.launchSat(cmd)
         self.assertFalse(res.isOk())
         logs = res.getValue().decode("utf-8")
-        self.assertTrue("ERROR" in logs)
-        self.assertTrue("The --products option is required" in logs)
+        assert "ERROR" in logs
+        assert "The --products option is required" in logs
 
     def test_060(self):
         # Test compute_dependency with invalid products
         cmd = "sat compute_dependencies APPLI_TEST --products INVALID_PRODUCT"
         res = SAT.launchSat(cmd)
-        self.assertTrue(res.isOk())
+        assert res.isOk()
         logs = res.getValue().decode("utf-8")
-        self.assertTrue("Total unique dependencies: 0" in logs)
+        assert "Total unique dependencies: 0" in logs
 
 
 if __name__ == "__main__":

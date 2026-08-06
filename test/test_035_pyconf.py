@@ -119,43 +119,43 @@ Bienvenue, Yves
         res = ""
         for m in cfg.messages:
             res += "%s, %s\n" % (m.message, m.name)
-        self.assertEqual(res, expected)
+        assert res == expected
         outStream = DBG.OutStream()
         cfg.__save__(outStream)  # sat renamed save() in __save__()
         res = outStream.value
         DBG.write("test_010 cfg", res)
-        self.assertTrue("name : 'Harry'" in res)
-        self.assertTrue("name : 'Ruud'" in res)
-        self.assertTrue("name : 'Yves'" in res)
+        assert "name : 'Harry'" in res
+        assert "name : 'Ruud'" in res
+        assert "name : 'Yves'" in res
 
     def test_020(self):
         cfg = PYF.Config()
-        self.assertEqual(str(cfg), "{}")
-        self.assertEqual(cfg.__repr__(), "{}")
+        assert str(cfg) == "{}"
+        assert cfg.__repr__() == "{}"
         cfg.aa = "1111"
-        self.assertEqual(str(cfg), "{'aa': '1111'}")
+        assert str(cfg) == "{'aa': '1111'}"
         cfg.bb = 2222
-        self.assertTrue("'bb': 2222" in str(cfg))
-        self.assertTrue("'aa': '1111'" in str(cfg))
+        assert "'bb': 2222" in str(cfg)
+        assert "'aa': '1111'" in str(cfg)
         cfg.cc = 3333.0
-        self.assertTrue("'cc': 3333." in str(cfg))
+        assert "'cc': 3333." in str(cfg)
 
     def test_030(self):
         inStream = DBG.InStream(_EXAMPLES[2])
         cfg = PYF.Config(inStream)
-        self.assertEqual(str(cfg), "{'aa': 111, 'bb': $aa + 222}")
-        self.assertEqual(cfg.aa, 111)
-        self.assertEqual(cfg.bb, 333)
+        assert str(cfg) == "{'aa': 111, 'bb': $aa + 222}"
+        assert cfg.aa == 111
+        assert cfg.bb == 333
 
     def test_040(self):
         inStream = DBG.InStream(_EXAMPLES[3])
         cfg = PYF.Config(inStream)
-        self.assertEqual(cfg.aa, "Yves")
-        self.assertEqual(cfg.bb, "Herve")
-        self.assertEqual(type(cfg.bb), str)
+        assert cfg.aa == "Yves"
+        assert cfg.bb == "Herve"
+        assert type(cfg.bb) == str
         cfg.bb = "Hervé"  # try this
-        self.assertEqual(type(cfg.bb), str)
-        self.assertEqual(cfg.bb, "Hervé")
+        assert type(cfg.bb) == str
+        assert cfg.bb == "Hervé"
 
     def test_045(self):
         # make Hervé valid only with pyconf.py as 0.3.9
@@ -167,9 +167,9 @@ Bienvenue, Yves
         cfg.__save__(outStream)  # KO and sat renamed save() in __save__()
         res = outStream.value
         DBG.write("test_045 cfg", res)
-        self.assertTrue("aa : 'Yves'" in res)
-        self.assertTrue(r"bb : 'Hervé'" in res)
-        self.assertEqual(cfg.bb, "Hervé")
+        assert "aa : 'Yves'" in res
+        assert r"bb : 'Hervé'" in res
+        assert cfg.bb == "Hervé"
 
     def test_100(self):
         inStream = DBG.InStream(_EXAMPLES[5])

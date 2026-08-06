@@ -32,58 +32,58 @@ class TestCase(unittest.TestCase):
     def test_010(self):
         cmd = "sat --help"
         res = SAT.launchSat(cmd)
-        self.assertTrue(res.isOk())
+        assert res.isOk()
         out = res.getValue().decode("utf-8")
-        self.assertTrue(" - config" in out)
-        self.assertTrue(" - prepare" in out)
-        self.assertTrue(" - compile" in out)
+        assert " - config" in out
+        assert " - prepare" in out
+        assert " - compile" in out
 
     def test_011(self):
         logger = LOG.getUnittestLogger()
         cmd = "--help"
         s = SAT.Sat(logger)
         returnCode = s.execute_cli(cmd)
-        self.assertTrue(returnCode.isOk())
+        assert returnCode.isOk()
         logs = logger.getLogs()
         DBG.write("test_011 logger", logs)
-        self.assertTrue(" - config" in logs)
-        self.assertTrue(" - prepare" in logs)
-        self.assertTrue(" - compile" in logs)
+        assert " - config" in logs
+        assert " - prepare" in logs
+        assert " - compile" in logs
 
     def test_030(self):
         cmd = "sat config --help"
         returnCode = SAT.launchSat(cmd)
-        self.assertTrue(returnCode.isOk())
+        assert returnCode.isOk()
         out = returnCode.getValue().decode("utf-8")
         DBG.write("test_030 stdout", out)
-        self.assertTrue("--value" in out)
+        assert "--value" in out
 
     def test_031(self):
         logger = LOG.getUnittestLogger()
         cmd = "config --help"
         s = SAT.Sat(logger)
         returnCode = s.execute_cli(cmd)
-        self.assertTrue(returnCode.isOk())
+        assert returnCode.isOk()
         logs = logger.getLogs()
         DBG.write("test_031 logger", logs)
-        self.assertTrue("--help" in logs)
+        assert "--help" in logs
 
     def test_032(self):
         logger = LOG.getUnittestLogger()
         cmd = "prepare --help"
         s = SAT.Sat(logger)
         returnCode = s.execute_cli(cmd)
-        self.assertTrue(returnCode.isOk())
+        assert returnCode.isOk()
         logs = logger.getLogs()
         DBG.write("test_031 logger", logs)
-        self.assertTrue("--help" in logs)
+        assert "--help" in logs
 
     def test_040(self):
         logger = LOG.getUnittestLogger()
         cmd = "config --list"
         s = SAT.Sat(logger)
         returnCode = s.execute_cli(cmd)
-        self.assertTrue(returnCode.isOk())
+        assert returnCode.isOk()
         logs = logger.getLogs()
 
     def test_050(self):
@@ -97,10 +97,10 @@ class TestCase(unittest.TestCase):
             returnCode = SAT.launchSat(cmd)
             if not returnCode.isOk():
                 DBG.write("test_050 %s" % cmd, returnCode.getValue(), True)
-            self.assertTrue(returnCode.isOk())
+            assert returnCode.isOk()
             out = returnCode.getValue().decode("utf-8")
             DBG.write("test_050 %s stdout" % c, out)
-            self.assertTrue("The %s command" % c in out)
+            assert "The %s command" % c in out
 
     def test_051(self):
         logger = LOG.getUnittestLogger()
@@ -112,7 +112,7 @@ class TestCase(unittest.TestCase):
             DBG.write("test_051", cmd)
             s = SAT.Sat(logger)
             returnCode = s.execute_cli(cmd)
-            self.assertTrue(returnCode.isOk())
+            assert returnCode.isOk()
             logs = logger.getLogsAndClear()
             DBG.write(cmd, logs)
 

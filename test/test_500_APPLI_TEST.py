@@ -18,6 +18,8 @@
 
 import unittest
 
+import pytest
+
 import src.debug as DBG  # Easy print stderr (for DEBUG only)
 import src.loggingSimple as LOG
 import src.salomeTools as SAT
@@ -83,7 +85,7 @@ class TestCase(unittest.TestCase):
         DBG.write("test_010", returnCode)
         logs = logger.getLogs()
         DBG.write("test_010 logger", logs)
-        self.assertTrue(returnCode.isOk())
+        assert returnCode.isOk()
 
     def xtest_100(self):  # TODO
         # test all satCommands expected OK
@@ -117,7 +119,7 @@ class TestCase(unittest.TestCase):
         for cmd in self.satCommandsToTestRaise:
             s = SAT.Sat(logger)
             DBG.write("test_120 'sat %s'" % cmd, "expected raise", dbg)
-            with self.assertRaises(Exception):
+            with pytest.raises(Exception):
                 returnCode = s.execute_cli(cmd)
             logs = logger.getLogsAndClear()
             DBG.write("logs", logs, dbg)

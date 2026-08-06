@@ -192,8 +192,8 @@ class TestCase(unittest.TestCase):
         output = stdout.read()
         if verbose:
             print("stdout:\n%s" % output)
-        self.assertTrue(aFile in output)
-        self.assertTrue("OK" in output)
+        assert aFile in output
+        assert "OK" in output
         client.close()
 
 

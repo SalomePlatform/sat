@@ -68,21 +68,21 @@ class TestCase(unittest.TestCase):
 
     def test_005(self):
         res = DBG.getLocalEnv()
-        self.assertTrue(len(res.split()) > 0)
-        self.assertTrue("USER :" in res)
-        self.assertTrue("LANG :" in res)
+        assert len(res.split()) > 0
+        assert "USER :" in res
+        assert "LANG :" in res
 
     def test_010(self):
         inStream = DBG.InStream(_EXAMPLES[1])
-        self.assertEqual(inStream.getvalue(), _EXAMPLES[1])
+        assert inStream.getvalue() == _EXAMPLES[1]
         cfg = PYF.Config(inStream)
-        self.assertEqual(len(cfg.messages), 3)
+        assert len(cfg.messages) == 3
         outStream = DBG.OutStream()
         DBG.saveConfigStd(cfg, outStream)
         res = outStream.value
         DBG.write("test_010 cfg std", res)
-        self.assertTrue("messages :" in res)
-        self.assertTrue("'sys.stderr'" in res)
+        assert "messages :" in res
+        assert "'sys.stderr'" in res
 
     def test_020(self):
         inStream = DBG.InStream(_EXAMPLES[2])
@@ -90,11 +90,11 @@ class TestCase(unittest.TestCase):
         res = DBG.getStrConfigDbg(cfg)
         DBG.write("test_020 cfg dbg", res)
         ress = res.split("\n")
-        self.assertTrue(".aa" in ress[0])
-        self.assertTrue(": '111'" in ress[0])
-        self.assertTrue(".bb" in ress[1])
-        self.assertTrue(": $aa + 222 " in ress[1])
-        self.assertTrue("--> '333'" in ress[1])
+        assert ".aa" in ress[0]
+        assert ": '111'" in ress[0]
+        assert ".bb" in ress[1]
+        assert ": $aa + 222 " in ress[1]
+        assert "--> '333'" in ress[1]
 
     def test_025(self):
         inStream = DBG.InStream(_EXAMPLES[1])
@@ -104,8 +104,8 @@ class TestCase(unittest.TestCase):
         res = outStream.value
         DBG.write("test_025 cfg dbg", res)
         for i in range(len(cfg.messages)):
-            self.assertTrue("messages[%i].name" % i in res)
-        self.assertTrue("--> 'HELLO sys.stderr'" in res)
+            assert "messages[%i].name" % i in res
+        assert "--> 'HELLO sys.stderr'" in res
 
     def test_999(self):
         # one shot tearDown() for this TestCase

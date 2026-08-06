@@ -60,14 +60,14 @@ class TestCase(unittest.TestCase):
         name = "testLogging"
         lgr = LOGI.getLogger(name)  # create it
         lgr.setLevel("DEBUG")
-        self.assertEqual(lgr.__class__, LoggerSat)
-        self.assertEqual(lgr.name, name)
+        assert lgr.__class__ == LoggerSat
+        assert lgr.name == name
         self.assertIn("trace", dir(lgr))
         if sys.version_info.major == 3 and sys.version_info.minor > 10:
             self.assertIn("TRACE", LOGI.getLevelNamesMapping().keys())
             self.assertIn(_TRACE, LOGI.getLevelNamesMapping().values())
-        self.assertEqual(LOGI.getLevelName(LOGI.INFO), "INFO")
-        self.assertEqual(LOGI.getLevelName(_TRACE), "TRACE")
+        assert LOGI.getLevelName(LOGI.INFO) == "INFO"
+        assert LOGI.getLevelName(_TRACE) == "TRACE"
 
         # creation d'un handler pour chaque log sur la console
         formatter = LOGI.Formatter("%(levelname)-8s :: %(message)s")
@@ -80,19 +80,19 @@ class TestCase(unittest.TestCase):
         lgr.info("!!! test info")
         lgr.trace("!!! test trace")
         lgr.debug("!!! test debug")
-        self.assertEqual(len(stream_handler.buffer), 4)
+        assert len(stream_handler.buffer) == 4
         rec = stream_handler.buffer[-1]
-        self.assertEqual(rec.levelname, "DEBUG")
-        self.assertEqual(rec.msg, "!!! test debug")
-        self.assertEqual(stream_handler.get_name(), None)  # what to serve ?
+        assert rec.levelname == "DEBUG"
+        assert rec.msg == "!!! test debug"
+        assert stream_handler.get_name() == None
 
     def test_020(self):
         name = "testLogging"
         lgr = LOGI.getLogger(name)  #  find it as created yet in test_010
         stream_handler = lgr.handlers[0]
         rec = stream_handler.buffer[-1]
-        self.assertEqual(rec.levelname, "DEBUG")
-        self.assertEqual(rec.msg, "!!! test debug")
+        assert rec.levelname == "DEBUG"
+        assert rec.msg == "!!! test debug"
 
 
 if __name__ == "__main__":
