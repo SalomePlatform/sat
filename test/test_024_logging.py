@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding:utf-8 -*-
 
+import logging as LOGI
 import sys
 import unittest
-import logging as LOGI
+
 import src.debug as DBG
 
 verbose = False
@@ -12,8 +12,7 @@ _TRACE = LOGI.INFO - 2  # just below info
 
 
 class LoggerSat(LOGI.Logger):
-    """
-    Elementary prototype for logger sat
+    """Elementary prototype for logger sat
     add a level TRACE as log.trace(msg)
     below log.info(msg)
     above log.debug(msg)
@@ -21,16 +20,13 @@ class LoggerSat(LOGI.Logger):
     """
 
     def __init__(self, name, level=LOGI.INFO):
-        """
-        Initialize the logger with a name and an optional level.
-        """
+        """Initialize the logger with a name and an optional level."""
         super(LoggerSat, self).__init__(name, level)
         LOGI.addLevelName(_TRACE, "TRACE")
         # LOGI.TRACE = _TRACE # only for coherency,
 
     def trace(self, msg, *args, **kwargs):
-        """
-        Log 'msg % args' with severity '_TRACE'.
+        """Log 'msg % args' with severity '_TRACE'.
 
         To pass exception information, use the keyword argument exc_info with
         a true value, e.g.
@@ -52,14 +48,12 @@ class TestCase(unittest.TestCase):
         LOGI.setLoggerClass(LoggerSat)
         if verbose:
             DBG.push_debug(True)
-        pass
 
     def test_999(self):
         # one shot tearDown() for this TestCase
         if verbose:
             DBG.pop_debug()
         LOGI.setLoggerClass(self.initialLoggerClass[0])
-        return
 
     def test_010(self):
         # LOGI.setLoggerClass(LoggerSat) # done once in test_000
@@ -103,4 +97,3 @@ class TestCase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(exit=False)
-    pass

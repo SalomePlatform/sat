@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding:utf-8 -*-
 
 #  Copyright (C) 2010-2018  CEA/DEN
 #
@@ -19,13 +18,13 @@
 
 import unittest
 
-import src.salomeTools as SAT
 import src.debug as DBG  # Easy print stderr (for DEBUG only)
 import src.loggingSimple as LOG
+import src.salomeTools as SAT
 
 
 class TestCase(unittest.TestCase):
-    "Test the sat commands on APPLI_TEST configuration pyconf etc. files"
+    """Test the sat commands on APPLI_TEST configuration pyconf etc. files"""
 
     debug = False
 
@@ -126,4 +125,3 @@ class TestCase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(exit=False)
-    pass

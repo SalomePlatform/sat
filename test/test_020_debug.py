@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding:utf-8 -*-
 
 #  Copyright (C) 2010-2018  CEA/DEN
 #
@@ -59,7 +58,7 @@ _EXAMPLES = {
 
 
 class TestCase(unittest.TestCase):
-    "Test the debug.py"
+    """Test the debug.py"""
 
     def test_000(self):
         # one shot setUp() for this TestCase
@@ -117,4 +116,3 @@ class TestCase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(exit=False)
-    pass

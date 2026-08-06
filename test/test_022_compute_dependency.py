@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding:utf-8 -*-
 
 #  Copyright (C) 2010-2018  CEA/DEN
 #
@@ -19,13 +18,13 @@
 
 import unittest
 
-import src.salomeTools as SAT
 import src.debug as DBG  # Easy print stderr (for DEBUG only)
 import src.loggingSimple as LOG
+import src.salomeTools as SAT
 
 
 class TestCase(unittest.TestCase):
-    "Test the compute_dependencies option of sat"
+    """Test the compute_dependencies option of sat"""
 
     debug = False
 
@@ -111,4 +110,3 @@ class TestCase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(exit=False)
-    pass

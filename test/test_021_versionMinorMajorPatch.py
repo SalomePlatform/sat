@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding:utf-8 -*-
 
 #  Copyright (C) 2010-2018  CEA/DEN
 #
@@ -29,8 +28,8 @@ and range of versions
 | PATCH version when you make backwards-compatible bug fixes.
 """
 
-import unittest
 import pprint as PP
+import unittest
 
 import src.versionMinorMajorPatch as VMMP
 
@@ -38,7 +37,7 @@ verbose = False  # True
 
 
 class TestCase(unittest.TestCase):
-    "Test the versionMajorMinorPatch.py"
+    """Test the versionMajorMinorPatch.py"""
 
     def test_010(self):
         if verbose:
@@ -51,16 +50,17 @@ class TestCase(unittest.TestCase):
     def test_015(self):
         res = "a_b_c"
         self.assertEqual(
-            VMMP.remove_startswith("version_a_b_c", "version_".split()), res
+            VMMP.remove_startswith("version_a_b_c", ["version_"]),
+            res,
         )
-        self.assertEqual(VMMP.remove_startswith("v_a_b_c", "version_ v_".split()), res)
-        self.assertEqual(VMMP.remove_startswith("va_b_c", "version_ v_ v".split()), res)
+        self.assertEqual(VMMP.remove_startswith("v_a_b_c", ["version_", "v_"]), res)
+        self.assertEqual(VMMP.remove_startswith("va_b_c", ["version_", "v_", "v"]), res)
 
         ini = "version_a_b_c"
-        self.assertEqual(VMMP.remove_startswith(ini, "V".split()), ini)
-        self.assertEqual(VMMP.remove_startswith(ini, "_".split()), ini)
-        self.assertEqual(VMMP.remove_startswith(ini, "a_b_c".split()), ini)
-        self.assertEqual(VMMP.remove_startswith(ini, "VERSION".split()), ini)
+        self.assertEqual(VMMP.remove_startswith(ini, ["V"]), ini)
+        self.assertEqual(VMMP.remove_startswith(ini, ["_"]), ini)
+        self.assertEqual(VMMP.remove_startswith(ini, ["a_b_c"]), ini)
+        self.assertEqual(VMMP.remove_startswith(ini, ["VERSION"]), ini)
 
     def test_020(self):
         res = [11, 222, 3333]
@@ -69,10 +69,12 @@ class TestCase(unittest.TestCase):
         self.assertEqual(VMMP.toList_majorMinorPatch("11.222_3333"), res)
         self.assertEqual(VMMP.toList_majorMinorPatch("  11.  222 . 3333  "), res)
         self.assertEqual(
-            VMMP.toList_majorMinorPatch("\n  11  .    222 .   3333   \n"), res
+            VMMP.toList_majorMinorPatch("\n  11  .    222 .   3333   \n"),
+            res,
         )
         self.assertEqual(
-            VMMP.toList_majorMinorPatch(" \n11.\t222.\r3333\n "), res
+            VMMP.toList_majorMinorPatch(" \n11.\t222.\r3333\n "),
+            res,
         )  # could be tricky
 
         self.assertEqual(VMMP.toList_majorMinorPatch("V11.222.3333"), res)
@@ -172,14 +174,15 @@ class TestCase(unittest.TestCase):
         v123 = MMP("1.2.3")
         v456 = MMP("4.5.6")
 
-        tests = """\
-toto_from_1_to_2
-   _from_1.0.0_to_2.0.0
-_from_1_0.  0_to_  2.0_0
-_from_V1.0.0_to_2.0.0
-_from_version_1.0.0_to_2.0.0
-version_1.0.0_to_2.0.0
-VERSION_1.0.0_to_2.0.0""".split("\n")
+        tests = [
+            "toto_from_1_to_2",
+            "   _from_1.0.0_to_2.0.0",
+            "_from_1_0.  0_to_  2.0_0",
+            "_from_V1.0.0_to_2.0.0",
+            "_from_version_1.0.0_to_2.0.0",
+            "version_1.0.0_to_2.0.0",
+            "VERSION_1.0.0_to_2.0.0",
+        ]
 
         for a in tests:
             # print("test '%s'" % a)
@@ -208,13 +211,7 @@ VERSION_1.0.0_to_2.0.0""".split("\n")
         self.assertEqual(r2, v123)
 
         # _from_ without _to_ does not matter
-        tests = """\
-
-toto
-from
-to
-_from_
-toto_from_2""".split("\n")
+        tests = ["", "toto", "from", "to", "_from_", "toto_from_2"]
 
         for a in tests:
             rx = VMMP.getRange_majorMinorPatch(a, verbose=False)
@@ -246,4 +243,3 @@ toto_from_2""".split("\n")
 
 if __name__ == "__main__":
     unittest.main(exit=False)
-    pass

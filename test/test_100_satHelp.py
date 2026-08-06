@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-# -*- coding:utf-8 -*-
 
 import unittest
-import src.salomeTools as SAT
+
 import src.debug as DBG
 import src.loggingSimple as LOG
+import src.salomeTools as SAT
 
 
 class TestCase(unittest.TestCase):
@@ -119,4 +119,3 @@ class TestCase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(exit=False)
-    pass
