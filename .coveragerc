@@ -1,0 +1,4 @@
+[run]
+include =
+    commands/*.py
+    src/*.py

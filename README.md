@@ -12,3 +12,14 @@ Run SAT tests with the following commands:
 pip install -r requirements.txt
 python -m unittest test/test_*.py
 ```
+
+To measure code coverage, run instead:
+
+```shell
+pip install -r requirements.txt
+coverage run -m unittest test/test_*.py
+coverage html
+firefox htmlcov/index.html
+```
+
+Included files are defined in the `.coveragerc` file.
