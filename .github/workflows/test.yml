@@ -31,10 +31,6 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         
-    - name: Set up environment variables
-      run: |
-        echo "PYTHONPATH=${{ github.workspace }}" >> $GITHUB_ENV
-        
     - name: Run tests
       run: |
-        python AllTestLauncherSat.py
+        python -m unittest test/test_*.py

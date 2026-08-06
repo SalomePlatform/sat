@@ -4,7 +4,6 @@
 import os
 import sys
 import unittest
-import initializeTest
 import src
 import src.salomeTools as SAT
 import src.debug as DBG

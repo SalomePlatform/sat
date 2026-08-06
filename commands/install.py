@@ -22,7 +22,6 @@ import re
 import subprocess
 
 import src
-import prepare
 import src.debug as DBG
 
 PACKAGE_EXT=".tar.gz" # the extension we use for the packages

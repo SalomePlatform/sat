@@ -10,5 +10,5 @@ Run SAT tests with the following commands:
 
 ```shell
 pip install -r requirements.txt
-python AllTestLauncherSat.py
+python -m unittest test/test_*.py
 ```

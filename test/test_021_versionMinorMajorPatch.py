@@ -35,8 +35,6 @@ import sys
 import unittest
 import pprint as PP
 
-import initializeTest # set PATH etc for test
-
 import src.versionMinorMajorPatch as VMMP
 
 verbose = False # True
