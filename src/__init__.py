@@ -63,6 +63,9 @@ class SatException(Exception):
         else:
             return super(SatException,self).message(arg)
 
+class MacosSdkException(SatException):
+    """macOS: the SDK APPLICATION.build_sdk does not exist"""
+
 def ensure_path_exists(p):
     """Create a path if not existing
 

@@ -27,6 +27,12 @@ Usage
 
     sat config <application> --check_system
 
+* macOS: (re)generate and show the isolated Homebrew environment of the application
+  (``<workdir>/BREW_ENV``, used by the build when ``brew_env : 'yes'``, see the
+  configuration documentation): ::
+
+    sat config <application> --brew_env
+
 * Copy an application configuration file into the user personal directory: ::
   
     sat config <application> --copy [new_name]

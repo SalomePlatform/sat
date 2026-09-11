@@ -26,6 +26,7 @@ import shutil
 
 import src
 import src.debug as DBG
+import src.brewenv
 import pprint as PP
 
 
@@ -385,7 +386,14 @@ class SalomeEnviron:
         
         :param logger Logger: The logger instance to display messages
         """
-        
+
+        # macOS, APPLICATION.brew_env: only the declared Homebrew formulae
+        # are visible to the build (see src/brewenv.py). Set first, so that
+        # the products built by sat come before it in PATH.
+        if self.forBuild and src.architecture.is_darwin():
+            src.brewenv.set_build_environ(self, logger,
+                                          isinstance(self.environ, Environ))
+
         if self.for_package:
            if src.architecture.is_windows():
               self.set("PRODUCT_ROOT_DIR", "%out_dir_Path%")
@@ -509,7 +517,9 @@ class SalomeEnviron:
                 self.prepend('PATH', bin_path)
                 if src.architecture.is_windows():
                     self.prepend('PATH', lib_path)
-                else :
+                elif src.architecture.is_darwin():
+                    self.prepend('DYLD_LIBRARY_PATH', lib_path)
+                else:
                     self.prepend('LD_LIBRARY_PATH', lib_path)
 
             l = [ bin_path, lib_path ]
@@ -539,6 +549,8 @@ class SalomeEnviron:
                 self.prepend('PATH', bin_path)
                 if src.architecture.is_windows():
                     self.prepend('PATH', lib_path)
+                elif src.architecture.is_darwin():
+                    self.prepend('DYLD_LIBRARY_PATH', lib_path)
                 else :
                     self.prepend('LD_LIBRARY_PATH', lib_path)
 

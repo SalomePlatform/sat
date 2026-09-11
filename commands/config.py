@@ -26,6 +26,7 @@ import pprint as PP
 
 import src
 import src.logger as LOG
+import src.brewenv
 import src.debug as DBG
 import src.callerName as CALN
 
@@ -68,6 +69,9 @@ parser.add_option('', 'show_properties', 'boolean', 'show_properties',
     _("Optional: synthetic list of all properties used in the application"))
 parser.add_option('', 'check_system', 'boolean', 'check_system',
     _("Optional: check if system products are installed"))
+parser.add_option('', 'brew_env', 'boolean', 'brew_env',
+    _("Optional: macOS, (re)generate and show the isolated Homebrew "
+      "environment of the application (APPLICATION.brew_env)"))
 parser.add_option('c', 'copy', 'boolean', 'copy',
     _("""Optional: copy a config file to the personal config files directory.
 WARNING: the included files are not copied.
@@ -1356,3 +1360,8 @@ def run(args, runner, logger):
     if options.check_system:
        check_install_system(runner.cfg, logger)
        pass 
+
+    # macOS: isolated Homebrew environment of the application
+    if options.brew_env:
+       src.check_config_has_application(runner.cfg)
+       return src.brewenv.show(runner.cfg, logger)

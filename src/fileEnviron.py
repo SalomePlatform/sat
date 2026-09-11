@@ -494,6 +494,7 @@ class LauncherFileEnviron(FileEnviron):
         # for these path, we use specialired functions in salomeContext api
         self.specialKeys={"PATH": "Path",
                           "LD_LIBRARY_PATH": "LdLibraryPath",
+                          "DYLD_LIBRARY_PATH": "LdLibraryPath",
                           "PYTHONPATH": "PythonPath"}
 
         # we do not want to reinitialise PATH.
@@ -715,6 +716,7 @@ class ExtraEnvFileEnviron(LauncherFileEnviron):
         # for these path, we use specialired functions in salomeContext api
         self.specialKeys={"PATH": "Path",
                           "LD_LIBRARY_PATH": "LdLibraryPath",
+                          "DYLD_LIBRARY_PATH": "LdLibraryPath",
                           "PYTHONPATH": "PythonPath"}
 
         # we do not want to reinitialise PATH.
@@ -809,6 +811,12 @@ export out_dir_Path=$(cd $(dirname ${BASH_SOURCE[0]});pwd)
 
 ###########################################################################
 """
+
+if src.architecture.is_darwin():
+    # zsh, the default shell of macOS, is accepted too ($0 is the sourced file)
+    bash_header = bash_header.replace('if [ "$BASH" = "" ]', 'if [ -z "$BASH_VERSION" ] && [ -z "$ZSH_VERSION" ]')
+    bash_header = bash_header.replace('a BASH shell.', 'a BASH or a ZSH shell.')
+    bash_header = bash_header.replace('${BASH_SOURCE[0]}', '"${BASH_SOURCE[0]:-$0}"')
 
 cfg_header="""\
 [SALOME Configuration]
