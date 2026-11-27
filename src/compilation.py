@@ -24,6 +24,7 @@ import shutil
 import glob
 
 import src
+import src.brewenv
 
 C_COMPILE_ENV_LIST = ["CC",
                       "CXX",
@@ -199,6 +200,18 @@ class Builder:
             if quoted or " " in flags:
                 flags = '"%s"' % flags
             cmake_option += " -D%s=%s" % (var, flags)
+
+        # APPLICATION.brew_env: the Homebrew prefix, /usr/local (always in
+        # CMAKE_SYSTEM_PREFIX_PATH) and MacPorts are ignored by the find_*
+        # commands (CMake >= 3.23). The formulae of the application are found
+        # in BREW_ENV, prefix of BREW_ENV/bin which is in PATH.
+        if src.brewenv.is_enabled(self.config):
+            benv = src.brewenv.generate(self.config, self.logger)
+            if benv is not None:
+                ignore = benv.cmake_ignore_prefix_path()
+                if quoted:
+                    ignore = '"%s"' % ignore
+                cmake_option += " -DCMAKE_IGNORE_PREFIX_PATH=%s" % ignore
 
         rpath_enabled = ("rpath" in self.config.APPLICATION
                          and self.config.APPLICATION.rpath == "yes")
