@@ -204,7 +204,7 @@ class Builder:
         # APPLICATION.brew_env: the Homebrew prefix, /usr/local (always in
         # CMAKE_SYSTEM_PREFIX_PATH) and MacPorts are ignored by the find_*
         # commands (CMake >= 3.23). The formulae of the application are found
-        # in BREW_ENV, prefix of BREW_ENV/bin which is in PATH.
+        # in BREW_ENV, which is in CMAKE_PREFIX_PATH (see src/brewenv.py).
         if src.brewenv.is_enabled(self.config):
             benv = src.brewenv.generate(self.config, self.logger)
             if benv is not None:

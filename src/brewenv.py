@@ -54,6 +54,10 @@ The build environment (sat compile, sat environ: env_build.*) then gets:
     inherited PATH-like variables (sat compile only: the env_build files keep
     the PATH of the shell that sources them, "source BREW_ENV/activate" before
     to get the same isolation),
+  - BREW_ENV in CMAKE_PREFIX_PATH, after the products built by sat: the
+    find_path and find_library commands of CMake only search the
+    <prefix>/include and <prefix>/lib of the <prefix>/bin directories of
+    PATH on Windows (find_package does it on all platforms),
   - PKG_CONFIG_LIBDIR=BREW_ENV/lib/pkgconfig,
   - SAT_BREW_ENV=BREW_ENV (for the compilation scripts),
 and the CMake options get CMAKE_IGNORE_PREFIX_PATH (see compilation.py).
@@ -77,7 +81,7 @@ LOCK_FILENAME = "brew.lock"
 ACTIVATE_FILENAME = "activate"
 
 # version of the layout below: a change regenerates the existing environments
-LAYOUT_VERSION = "1"
+LAYOUT_VERSION = "2"
 
 # directories hidden from the build environment, in addition to the prefix
 # returned by "brew --prefix": Apple Silicon and Intel Homebrew, MacPorts
@@ -419,6 +423,8 @@ done
 export SAT_BREW_ENV=%(path)s
 export PATH="$SAT_BREW_ENV/bin${PATH:+:$PATH}"
 export PKG_CONFIG_LIBDIR="$SAT_BREW_ENV/lib/pkgconfig"
+# appended: the products of an env_build.sh sourced afterwards come first
+export CMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH:+$CMAKE_PREFIX_PATH:}$SAT_BREW_ENV"
 
 deactivate_brew_env() {
     for _brew_env_var in %(variables)s PKG_CONFIG_LIBDIR; do
@@ -564,6 +570,10 @@ def set_build_environ(salome_env, logger, in_memory):
 
     salome_env.set("SAT_BREW_ENV", benv.path)
     salome_env.prepend("PATH", benv.bin_dir)
+    # find_path/find_library (e.g. FindLibLZMA, FindGMP) do not search the
+    # include and lib directories of the PATH prefixes on macOS. Prepended
+    # here, before the products: they come first in CMAKE_PREFIX_PATH.
+    salome_env.prepend("CMAKE_PREFIX_PATH", benv.path)
     salome_env.set("PKG_CONFIG_LIBDIR", benv.pkgconfig_dir)
     salome_env.set("HOMEBREW_NO_AUTO_UPDATE", "1")
 

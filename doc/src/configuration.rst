@@ -145,7 +145,9 @@ The build environment (``sat compile``, ``env_build.*`` files) then has
 ``BREW_ENV/bin`` in PATH after the products built by sat, the Homebrew,
 ``/usr/local`` and MacPorts directories removed from the inherited PATH-like
 variables (``sat compile`` only: source ``BREW_ENV/activate`` before an
-``env_build.sh`` file), ``PKG_CONFIG_LIBDIR=BREW_ENV/lib/pkgconfig``,
+``env_build.sh`` file), ``BREW_ENV`` in ``CMAKE_PREFIX_PATH`` after the products
+(``find_path`` and ``find_library`` do not search the prefixes of PATH outside
+Windows), ``PKG_CONFIG_LIBDIR=BREW_ENV/lib/pkgconfig``,
 ``SAT_BREW_ENV`` for the compilation scripts, and ``CMAKE_IGNORE_PREFIX_PATH``
 in the CMake options.
 
