@@ -147,7 +147,8 @@ The build environment (``sat compile``, ``env_build.*`` files) then has
 variables (``sat compile`` only: source ``BREW_ENV/activate`` before an
 ``env_build.sh`` file), ``BREW_ENV`` in ``CMAKE_PREFIX_PATH`` after the products
 (``find_path`` and ``find_library`` do not search the prefixes of PATH outside
-Windows), ``PKG_CONFIG_LIBDIR=BREW_ENV/lib/pkgconfig``,
+Windows), ``PKG_CONFIG_LIBDIR=BREW_ENV/lib/pkgconfig`` (with the ``.pc`` files that
+Homebrew provides for the libraries of macOS: zlib, bzip2, expat, libffi...),
 ``SAT_BREW_ENV`` for the compilation scripts, and ``CMAKE_IGNORE_PREFIX_PATH``
 in the CMake options.
 
