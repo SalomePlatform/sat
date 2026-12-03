@@ -157,7 +157,7 @@ _salomeTools_complete()
     # show argument for each command
     case "${command}" in
         config)
-            opts="--value --list --copy --edit --no_label --info --check_system --show_patchs --show_dependencies --show_install --show_properties"
+            opts="--value --list --copy --edit --no_label --info --check_system --brew_env --show_patchs --show_dependencies --show_install --show_properties"
             COMPREPLY=( $(compgen -W "${opts}" -- ${cur}) )
             return 0        
             ;;
@@ -237,7 +237,7 @@ _salomeTools_complete()
             return 0
             ;;
         package)
-            opts="--name --binaries --sources --exe --project --salometools --force_creation --add_files --with_vcs --ftp --without_property"
+            opts="--archive-type --name --binaries --sources --bin_products --exe --project --salometools --force_creation --add_files --with_vcs --ftp --without_properties --with-extra.env.d --bundle_version --bundle_id --icon --slim --no_test --sign_adhoc --no_dmg --replace"
             COMPREPLY=( $(compgen -W "${opts}" -- ${cur}) )
             return 0
             ;;

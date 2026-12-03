@@ -78,6 +78,8 @@ At the beginning of the APPLICATION sections, global variables and flags are def
   * **debug** : activate debug mode in the compilation, i.e -g option
   * **python3** : 'yes/no' tell sat that the application uses python3 
   * **base** : 'yes/no/name' to set up the use of a SAT base
+  * **brew_env** : 'yes/no' (macOS) build with an isolated Homebrew environment, see below
+  * **brew_env_formulae** : (macOS, optional) Homebrew formulae to add to this environment
 
 .. code-block:: bash
 
@@ -95,6 +97,66 @@ At the beginning of the APPLICATION sections, global variables and flags are def
 Please note the workdir variable is defined in the above example with references to other sections defined in other configurations files (i.e. $LOCAL and $VARS).
 It's a useful Pyconf functionality.
 Most of the global variables are optionnal, except name and workdir.
+
+Isolated Homebrew environment (macOS)
+-------------------------------------
+
+On macOS, the system prerequisites (gcc for gfortran, bison, autotools, pkgconf,
+gmp, mpfr, libmpc...) come from Homebrew. When ``/opt/homebrew/bin`` is in PATH,
+the whole Homebrew installation is visible to the build: CMake, pkg-config and
+aclocal may use a library installed with brew (Python, Qt, Boost, HDF5...)
+instead of the product built by sat.
+
+With ``brew_env : 'yes'``, sat creates ``<workdir>/BREW_ENV``, like a Python venv,
+with links to the formulae of the application only: the ``brew`` and ``brew_dev``
+lists of the ``system_info`` of its native products (the ones checked by
+``sat config <application> --check_system``), plus ``brew_env_formulae``.
+
+.. code-block:: bash
+
+    APPLICATION :
+    {
+        ...
+        brew_env : 'yes'
+        # brew_env_formulae : ['ninja']
+        products :
+        {
+            bison : 'native'
+            gmp : 'native'
+            ...
+
+.. code-block:: bash
+
+    BREW_ENV/
+        bin/            gfortran, bison, yacc, autoconf, automake, aclocal (wrapper),
+                        glibtool, glibtoolize, libtoolize, pkg-config...
+        include/ lib/   gmp, mpfr, libmpc
+        lib/pkgconfig/  the only default directory of pkg-config
+        share/aclocal/  libtool and pkg-config m4 macros
+        activate        source it to get the same environment by hand
+        brew.lock       exposed formulae and versions
+
+Only gfortran of the gcc formula is exposed (C and C++ stay Apple clang), and
+never ``libtool`` (``/usr/bin/libtool`` is the Apple tool), only ``glibtool`` and
+``libtoolize`` -> ``glibtoolize``. The links point to ``<brew prefix>/opt/<formula>``;
+the environment is regenerated when a version changes.
+
+The build environment (``sat compile``, ``env_build.*`` files) then has
+``BREW_ENV/bin`` in PATH after the products built by sat, the Homebrew,
+``/usr/local`` and MacPorts directories removed from the inherited PATH-like
+variables (``sat compile`` only: source ``BREW_ENV/activate`` before an
+``env_build.sh`` file), ``BREW_ENV`` in ``CMAKE_PREFIX_PATH`` after the products
+(``find_path`` and ``find_library`` do not search the prefixes of PATH outside
+Windows), ``PKG_CONFIG_LIBDIR=BREW_ENV/lib/pkgconfig`` (with the ``.pc`` files that
+Homebrew provides for the libraries of macOS: zlib, bzip2, expat, libffi...),
+``SAT_BREW_ENV`` for the compilation scripts, and ``CMAKE_IGNORE_PREFIX_PATH``
+in the CMake options.
+
+.. code-block:: bash
+
+    sat config SALOME-9.16.0-macOS --brew_env     # (re)generate and show it
+    source <workdir>/BREW_ENV/activate              # by hand, like a venv
+    deactivate_brew_env
 
 Environment subsection
 ----------------------
