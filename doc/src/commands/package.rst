@@ -160,7 +160,7 @@ Notarization (Developer ID signature of every binary) is not done by this comman
 
     sat package SALOME-master-macOS --archive-type dmg --backgrounds fond.png,fond@2x.png
     sat package SALOME-master-macOS --archive-type dmg \
-        --backgrounds fond.png,fond@2x.png,icon_size=96,app=217x207,applications=418x207
+        --backgrounds fond.png,fond@2x.png,icon_size=128,app=190x205,applications=470x205
 
   *--backgrounds* takes a comma separated list:
 
@@ -169,7 +169,9 @@ Notarization (Developer ID signature of every binary) is not done by this comman
   * optionally the layout of the window: ``icon_size=N`` (default 128),
     ``app=XxY`` and ``applications=XxY``, the centers of the icons of the bundle and
     of the ``Applications`` link (default: at 1/4 and 3/4 of the width, in the middle
-    of the height).
+    of the height), ``titlebar=N``: height of the title bar added to the height
+    of the window, so that its content has the size of the image (default 28, the
+    title bar of macOS 11 and later).
 
   The coordinates are in points (pixels of the standard image), from the top-left
   corner of the content of the window, which has the size of the standard image.

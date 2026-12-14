@@ -180,7 +180,8 @@ parser.add_option('', 'backgrounds', 'list2', 'backgrounds',
       '          (twice the size, combined in a HiDPI tiff), and optionally the\n'
       '          layout: icon_size=N, app=XxY, applications=XxY (centers of the\n'
       '          icons in points from the top-left corner of the window; default:\n'
-      '          icons of 128 at 1/4 and 3/4 of the width).\n'
+      '          icons of 128 at 1/4 and 3/4 of the width), titlebar=N (height of\n'
+      '          the title bar added to the window, default 28).\n'
       '          The window has the size of the image. Requires dmgbuild\n'
       '          (pip3 install dmgbuild), no graphical session needed.\n'
       '          Not compatible with --no_dmg.'),
@@ -1938,7 +1939,7 @@ examples:
  >> sat package SALOME-master-macOS --archive-type dmg --name SALOME --icon salome.png --slim
  >> sat package SALOME-master-macOS --archive-type dmg --bundle_version 9.16.0 --sign_adhoc --replace
  >> sat package SALOME-master-macOS --archive-type dmg --no_dmg --no_test
- >> sat package SALOME-master-macOS --archive-type dmg --backgrounds fond.png,fond@2x.png,icon_size=96,app=217x207,applications=418x207
+ >> sat package SALOME-master-macOS --archive-type dmg --backgrounds fond.png,fond@2x.png,app=190x205,applications=470x205
  # dmg archive built from an archive produced by "sat package -b"
  >> sat package SALOME-master-macOS --archive-type /tmp/SALOME-master-MACOS15.tar.gz --icon salome.png
 
