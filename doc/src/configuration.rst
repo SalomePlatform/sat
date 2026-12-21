@@ -78,6 +78,7 @@ At the beginning of the APPLICATION sections, global variables and flags are def
   * **debug** : activate debug mode in the compilation, i.e -g option
   * **python3** : 'yes/no' tell sat that the application uses python3 
   * **base** : 'yes/no/name' to set up the use of a SAT base
+  * **build_sdk** : (macOS) version of the SDK used by the build, e.g. '26.5' ('' for the default SDK). If it does not exist, sat stops and lists the available SDKs
   * **brew_env** : 'yes/no' (macOS) build with an isolated Homebrew environment, see below
   * **brew_env_formulae** : (macOS, optional) Homebrew formulae to add to this environment
 

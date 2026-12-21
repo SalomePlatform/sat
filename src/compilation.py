@@ -19,6 +19,7 @@
 import os
 import subprocess
 import platform
+import re
 import sys
 import shutil
 import glob
@@ -33,6 +34,86 @@ C_COMPILE_ENV_LIST = ["CC",
                       "CXXFLAGS",
                       "LIBS",
                       "LDFLAGS"]
+
+def _sdk_command_output(command):
+    '''output of a command, "" if it fails.
+
+    :param command list: the program and its arguments
+    '''
+    try:
+        with open(os.devnull, 'w') as devnull:
+            return subprocess.check_output(command, stderr=devnull,
+                                           universal_newlines=True).strip()
+    except (subprocess.CalledProcessError, OSError):
+        return ""
+
+
+def _find_macos_sdk_path(version):
+    '''path of a macOS SDK given by xcrun, "" if it does not exist.
+
+    :param version str: the SDK version ('26.5'), '' for the default SDK
+    '''
+    path = _sdk_command_output(
+        ['xcrun', '--sdk', 'macosx%s' % version, '--show-sdk-path'])
+    return path if os.path.isdir(path) else ""
+
+
+def _available_macos_sdks():
+    '''macOS: dictionary {directory: sorted versions} of the SDKs of Xcode and
+    of the Command Line Tools known by xcrun. An SDK with several names
+    (MacOSX26.sdk -> MacOSX26.5.sdk) is given once, with its full version.
+    '''
+    developer_dir = _sdk_command_output(['xcode-select', '-p'])
+    versions = {}
+    for sdks_dir in (os.path.join(developer_dir, "SDKs"),
+                     os.path.join(developer_dir, "Platforms",
+                                  "MacOSX.platform", "Developer", "SDKs"),
+                     "/Library/Developer/CommandLineTools/SDKs"):
+        for sdk in glob.glob(os.path.join(sdks_dir, "MacOSX*.sdk")):
+            match = re.match(r"MacOSX(\d+(?:\.\d+)*)\.sdk$",
+                             os.path.basename(sdk))
+            if match and _find_macos_sdk_path(match.group(1)):
+                path = os.path.realpath(sdk)
+                versions[path] = max(versions.get(path, ""), match.group(1),
+                                     key=len)
+    sdks = {}
+    for path, version in versions.items():
+        sdks.setdefault(os.path.dirname(path), []).append(version)
+    for sdks_dir in sdks:
+        sdks[sdks_dir].sort(key=lambda v: [int(n) for n in v.split(".")])
+    return sdks
+
+
+def get_macos_sdk_path(config):
+    '''macOS: path of the SDK APPLICATION.build_sdk ('' for the default SDK).
+    If it does not exist, raises a MacosSdkException with the available SDKs and
+    the file to modify: no other SDK is used instead.
+
+    :param config Config: the global configuration
+    '''
+    version = config.APPLICATION.build_sdk
+    path = _find_macos_sdk_path(version)
+    if path:
+        return path
+
+    application = config.VARS.application
+    msg = "%s macOS SDK '%s' not found (%s).\n" % (
+        src.printcolors.printcError("ERROR:"), version or "default",
+        src.printcolors.printcLabel(application))
+    sdks = _available_macos_sdks()
+    if not sdks:
+        raise src.MacosSdkException(
+            msg + "No SDK available, run: xcode-select --install")
+    for sdks_dir in sorted(sdks):
+        msg += "Available in %s: %s.\n" % (sdks_dir, ", ".join(
+            src.printcolors.printcSuccess("'%s'" % v) for v in sdks[sdks_dir]))
+    pyconf_name = application + ".pyconf"
+    pyconf_path = src.find_file_in_lpath(
+        pyconf_name, config.PATHS.APPLICATIONPATH) or pyconf_name
+    msg += "Update 'build_sdk' in the APPLICATION section of:\n"
+    msg += src.printcolors.printcInfo(pyconf_path)
+    raise src.MacosSdkException(msg)
+
 
 class Builder:
     """Class to handle all construction steps, like cmake, configure, make, ...
@@ -146,22 +227,6 @@ class Builder:
 
         return 0
 
-    def find_sdk_path(self, target):
-        sdk_path = ''
-        try:
-            with open(os.devnull, 'w') as devnull:
-                sdk_path = subprocess.check_output(
-                    ['xcrun', '--sdk', 'macosx' + target, '--show-sdk-path'],
-                    stderr=devnull, universal_newlines=True).strip()
-        except (subprocess.CalledProcessError, OSError):
-            pass
-        if not sdk_path or not os.path.isdir(sdk_path):
-            major = target.split('.')[0]
-            candidates = sorted(glob.glob(
-                '/Library/Developer/CommandLineTools/SDKs/MacOSX%s*.sdk' % major))
-            sdk_path = candidates[-1] if candidates else ''
-        return sdk_path
-
     @staticmethod
     def _cmake_option_value(options, var):
         import re
@@ -176,13 +241,11 @@ class Builder:
             return ""
 
         deploy_target = self.config.APPLICATION.minimal_sdk
-        target = self.config.APPLICATION.build_sdk
-        sdk_path = self.find_sdk_path(target)
+        sdk_path = get_macos_sdk_path(self.config)
 
         cmake_option = " -DCMAKE_OSX_DEPLOYMENT_TARGET=%s" % deploy_target
-        if sdk_path:
-            cmake_option += " -DCMAKE_OSX_SYSROOT=%s" % sdk_path
-            self.build_environ.set("SDKROOT", sdk_path)
+        cmake_option += " -DCMAKE_OSX_SYSROOT=%s" % sdk_path
+        self.build_environ.set("SDKROOT", sdk_path)
 
         headerpad = "-Wl,-headerpad_max_install_names"
         product_options = ""
@@ -315,7 +378,6 @@ class Builder:
         if sys.platform != 'darwin':
             return ""
         deploy_target = self.config.APPLICATION.minimal_sdk
-        target = self.config.APPLICATION.build_sdk
 
         def get(name):
             return (self.build_environ.get(name) or "").strip()
@@ -331,7 +393,7 @@ class Builder:
                 if os.path.isdir(d):
                     dep_lib_dirs.append(d)
 
-        sdkroot = self.find_sdk_path(target)
+        sdkroot = get_macos_sdk_path(self.config)
         osx_flags = "-isysroot %s -mmacosx-version-min=%s" % (sdkroot, deploy_target)
 
         ldflags = prepend("LDFLAGS", osx_flags) + " -Wl,-headerpad_max_install_names"

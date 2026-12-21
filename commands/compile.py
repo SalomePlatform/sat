@@ -747,6 +747,10 @@ def run(args, runner, logger):
     # write warning if platform is not declared as supported
     src.check_platform_is_supported( runner.cfg, logger )
 
+    # macOS: stop before any cleaning or build if the SDK does not exist
+    if src.architecture.is_darwin() and "build_sdk" in runner.cfg.APPLICATION:
+        src.compilation.get_macos_sdk_path(runner.cfg)
+
     # Print some informations
     logger.write(_('Executing the compile commands in the build '
                                 'directories of the products of '

@@ -495,6 +495,9 @@ class Sat(object):
                     if res is None:
                         res = 0
                         
+                except src.MacosSdkException as e:
+                    logger_command.write("\n%s\n" % e, 1)
+
                 except src.SatException as e:
                     # for sat exception do not display the stack, unless debug mode is set
                     logger_command.write("\n***** ", 1)
