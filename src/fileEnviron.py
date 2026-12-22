@@ -802,6 +802,7 @@ then
   echo "You must run this script in a BASH shell."
   echo "As you are using another shell. Please first run: bash"
   echo
+  exit 1
 fi
 ##########################################################################
 #
@@ -810,6 +811,13 @@ export out_dir_Path=$(cd $(dirname ${BASH_SOURCE[0]});pwd)
 
 ###########################################################################
 """
+
+if src.architecture.is_darwin():
+    # zsh, the default shell of macOS, is accepted too ($0 is the sourced file)
+    bash_header = bash_header.replace(
+        '[ "$BASH" = "" ]', '[ "$BASH$ZSH_VERSION" = "" ]').replace(
+        '${BASH_SOURCE[0]}', '"${BASH_SOURCE[0]:-$0}"')
+
 
 cfg_header="""\
 [SALOME Configuration]
